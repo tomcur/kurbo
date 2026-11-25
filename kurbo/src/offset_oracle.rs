@@ -544,8 +544,7 @@ fn cusp_params(co: &SourceOffset) -> Vec<f64> {
 ///
 /// Near a cusp of the offset, the distance varies slowly with `s`, so a
 /// point located by distance may lie past the cusp, where the offset runs
-/// backward. As `crate::offset` subdivides exactly at cusps, a point that
-/// matches a nearby cusp is snapped to it.
+/// backward. A point that matches a nearby cusp is snapped to it.
 fn find_param(co: &SourceOffset, cusps: &[f64], p: Point, s_min: f64) -> Option<f64> {
     let s = find_param_by_distance(co, p, s_min)?;
     let scale = 1.0 + co.d.abs() + p.to_vec2().hypot();
